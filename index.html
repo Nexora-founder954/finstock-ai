@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07110f">
+<title>FINStock AI — Market Intelligence</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#07110f;--panel:#0d1916;--panel2:#10201b;--line:rgba(195,224,209,.10);--muted:#8da39a;--text:#edf7f1;--green:#37e59a;--green2:#19b879;--red:#ff777d;--gold:#e8c77a;--blue:#78b9ff;--radius:20px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,rgba(27,119,79,.18),transparent 38%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+.sidebar{border-right:1px solid var(--line);padding:26px 18px;position:sticky;top:0;height:100vh;background:rgba(7,17,15,.88);backdrop-filter:blur(18px);display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px 32px}.brand-mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#48f0a7,#0d9560);display:grid;place-items:center;color:#042016;font-weight:900;font-size:19px;box-shadow:0 8px 24px #20c98230}.brand-name{font:800 18px Manrope;letter-spacing:-.8px}.brand-name span{color:var(--green)}
+.nav-label{font-size:10px;letter-spacing:1.8px;color:#63766e;font-weight:700;padding:0 12px;margin:13px 0 10px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#9caf a5;color:#9aada4;text-align:left;padding:12px 13px;border-radius:12px;display:flex;align-items:center;gap:13px;font-size:13px;transition:.2s}.nav button:hover,.nav button.active{background:linear-gradient(90deg,#1b3c2e,#12261e);color:#eafff3}.nav button.active{box-shadow:inset 2px 0 var(--green)}.ico{width:18px;text-align:center;font-size:16px}.side-bottom{margin-top:auto}.pro-card{padding:15px;border:1px solid #28543e;background:linear-gradient(145deg,#132a20,#0c1b15);border-radius:16px;margin:20px 3px}.pro-card b{font:700 12px Manrope}.pro-card p{font-size:11px;color:#9bb2a5;line-height:1.5;margin:7px 0 12px}.pro-card button{border:0;background:var(--green);color:#052016;font-weight:800;font-size:11px;padding:9px 12px;border-radius:9px;width:100%}
+.main{min-width:0;padding:26px clamp(18px,3.4vw,48px) 90px;max-width:1600px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:29px;gap:14px}.crumb{font-size:12px;color:var(--muted)}.crumb strong{color:#e5f3eb}.top-actions{display:flex;align-items:center;gap:10px}.icon-btn{width:39px;height:39px;border:1px solid var(--line);border-radius:12px;background:#0d1a16;color:#d9e9df;position:relative}.dot{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--green);right:8px;top:8px}.avatar{width:37px;height:37px;border-radius:50%;background:linear-gradient(145deg,#c9e9d5,#4c8e6b);display:grid;place-items:center;color:#0b2117;font-weight:800;font-size:12px}
+.heading{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:23px;gap:15px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--green);font-weight:800;text-transform:uppercase}.heading h1{font:800 clamp(25px,3vw,34px) Manrope;letter-spacing:-1.5px;margin:7px 0 6px}.heading p{margin:0;color:var(--muted);font-size:13px}.date-pill{border:1px solid var(--line);background:#0d1a16;border-radius:11px;padding:10px 13px;color:#b4c6bd;font-size:11px;white-space:nowrap}
+.market-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:17px}.stat{background:linear-gradient(145deg,#10201b,#0b1713);border:1px solid var(--line);border-radius:16px;padding:16px 17px;min-width:0}.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.stat-icon{width:27px;height:27px;border-radius:9px;background:#1c3a2c;display:grid;place-items:center;color:var(--green)}.stat-value{font:800 23px Manrope;letter-spacing:-.8px;margin:11px 0 5px}.stat-foot{font-size:10px;color:var(--muted)}.positive{color:var(--green)!important}.negative{color:var(--red)!important}
+.grid-main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,.9fr);gap:15px}.card{background:linear-gradient(145deg,rgba(16,32,27,.96),rgba(10,22,18,.96));border:1px solid var(--line);border-radius:var(--radius);padding:19px;min-width:0}.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}.card-title{font:700 14px Manrope}.sub{font-size:10px;color:var(--muted);margin-top:4px}.select{border:1px solid var(--line);background:#0b1713;color:#c9d9d0;border-radius:9px;padding:8px 10px;font-size:10px;outline:none}.chart-summary{display:flex;align-items:baseline;gap:10px;margin:2px 0 4px}.chart-summary strong{font:800 28px Manrope;letter-spacing:-1px}.chart-summary span{font-size:11px}.chart-wrap{height:190px;position:relative;margin-top:10px}.chart-wrap svg{width:100%;height:100%;overflow:visible}.chart-grid{stroke:#24372f;stroke-width:1;stroke-dasharray:3 5}.chart-line{fill:none;stroke:var(--green);stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px #37e59a55)}.chart-area{fill:url(#area)}.axis{display:flex;justify-content:space-between;color:#667d72;font-size:9px;margin-top:3px}.range{display:flex;gap:4px}.range button{border:0;background:transparent;color:#7f958a;padding:6px 8px;border-radius:7px;font-size:10px}.range button.active{background:#1a3829;color:var(--green)}
+.mini-list{display:grid;gap:0}.stock-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}.stock-row:last-child{border:0;padding-bottom:0}.company{display:flex;align-items:center;gap:10px;min-width:0}.ticker-logo{width:34px;height:34px;border-radius:11px;background:#1b392c;display:grid;place-items:center;color:var(--green);font-size:10px;font-weight:800}.company b{display:block;font-size:12px}.company small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.price{text-align:right;font-weight:700;font-size:12px}.change{font-size:10px;text-align:right;margin-top:4px}.spark{width:57px;height:25px}
+.ai-card{background:radial-gradient(circle at 100% 0%,#1b6845 0,transparent 48%),linear-gradient(135deg,#102a1e,#0d1b15);border:1px solid #27553b;border-radius:20px;padding:19px;position:relative;overflow:hidden}.ai-label{display:flex;align-items:center;gap:7px;color:var(--green);font-size:10px;font-weight:800;letter-spacing:1.2px}.ai-orb{position:absolute;right:-18px;top:-27px;width:120px;height:120px;border-radius:50%;border:1px solid #4beaa344;box-shadow:0 0 45px #3de69b18,inset 0 0 30px #3de69b18}.ai-card h3{font:800 19px Manrope;line-height:1.3;max-width:240px;margin:17px 0 8px}.ai-card p{color:#aac1b3;font-size:11px;line-height:1.6;max-width:280px}.ai-card button{border:0;background:var(--green);color:#052016;padding:10px 13px;border-radius:10px;font-weight:800;font-size:11px;margin-top:6px}
+.lower-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:15px;margin-top:15px}.activity{display:grid;gap:13px}.activity-row{display:flex;align-items:center;gap:11px}.activity-icon{width:32px;height:32px;border-radius:10px;background:#1b382b;color:var(--green);display:grid;place-items:center}.activity-row b{font-size:11px;display:block}.activity-row small{font-size:10px;color:var(--muted);display:block;margin-top:3px}.activity-row time{margin-left:auto;font-size:9px;color:#71867b}.lesson{background:linear-gradient(120deg,#182c24,#102018);border:1px solid #284737;border-radius:15px;padding:14px}.lesson-tag{font-size:9px;color:var(--green);font-weight:800;letter-spacing:1px}.lesson h4{font:700 14px Manrope;margin:9px 0 5px}.lesson p{font-size:10px;color:#9fb3a7;line-height:1.5;margin:0 0 12px}.lesson button{border:1px solid #3a7052;background:transparent;color:#d9f5e4;border-radius:8px;padding:8px 11px;font-size:10px}
+.page{display:none}.page.active{display:block}.simple-panel{padding:26px}.simple-panel h2{font:800 24px Manrope;margin:4px 0 8px}.simple-panel p{color:var(--muted);font-size:13px;line-height:1.6}.search{width:100%;border:1px solid var(--line);background:#091510;border-radius:11px;padding:12px 14px;color:white;margin:8px 0 16px;outline:none}.table{width:100%;border-collapse:collapse;font-size:12px}.table th{text-align:left;color:#789084;font-size:10px;font-weight:600;padding:12px 8px;border-bottom:1px solid var(--line)}.table td{padding:14px 8px;border-bottom:1px solid var(--line)}.pill{padding:5px 8px;border-radius:7px;background:#163524;color:var(--green);font-size:10px}.chatbox{display:flex;gap:8px;margin-top:20px}.chatbox input{flex:1;min-width:0;background:#08140f;border:1px solid var(--line);border-radius:10px;padding:12px;color:white}.chatbox button{background:var(--green);border:0;border-radius:10px;padding:0 16px;font-weight:800;color:#052016}.bubble{padding:13px 15px;background:#13271d;border:1px solid #244332;border-radius:14px;font-size:12px;line-height:1.6;max-width:90%;margin:12px 0;color:#d7e9de}.bubble.user{margin-left:auto;background:#17452e}.bottom-nav{display:none}.toast{position:fixed;bottom:24px;right:24px;background:#173b29;border:1px solid #367b53;color:#dfffee;padding:12px 16px;border-radius:12px;font-size:12px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:1000px){.app{grid-template-columns:210px 1fr}.market-strip{grid-template-columns:repeat(2,1fr)}.grid-main{grid-template-columns:1fr}.lower-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.app{display:block}.sidebar{display:none}.main{padding:19px 15px 95px}.topbar{margin-bottom:23px}.heading{align-items:flex-start;flex-direction:column}.date-pill{display:none}.market-strip{gap:9px}.stat{padding:13px}.stat-value{font-size:20px}.grid-main,.lower-grid{grid-template-columns:1fr}.card{padding:16px;border-radius:17px}.chart-wrap{height:170px}.top-actions .icon-btn:nth-child(2){display:none}.bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:10;justify-content:space-around;background:rgba(8,19,15,.96);backdrop-filter:blur(20px);border-top:1px solid var(--line);padding:9px 5px calc(9px + env(safe-area-inset-bottom))}.bottom-nav button{border:0;background:none;color:#80958a;font-size:9px;display:grid;gap:4px;justify-items:center;min-width:48px}.bottom-nav button span{font-size:17px}.bottom-nav button.active{color:var(--green)}.stock-row{grid-template-columns:1fr auto}.spark{display:none}.table{min-width:500px}.table-wrap{overflow:auto}.simple-panel{padding:18px}.toast{right:12px;bottom:83px}}
+
+.modal-backdrop{position:fixed;inset:0;background:#020806c9;backdrop-filter:blur(7px);z-index:30;display:none;align-items:center;justify-content:center;padding:18px}
+.modal-backdrop.open{display:flex}.modal{width:min(440px,100%);background:#102019;border:1px solid #315641;border-radius:20px;padding:22px;box-shadow:0 25px 90px #0009}
+.modal h3{font:800 20px Manrope;margin:0 0 7px}.modal p{color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 17px}
+.modal label{display:block;font-size:11px;color:#b5c9bd;margin:12px 0 6px}.modal input,.modal select{width:100%;background:#08140f;border:1px solid var(--line);border-radius:10px;padding:12px;color:white;outline:none}
+.modal-actions{display:flex;gap:9px;margin-top:18px}.modal-actions button{flex:1;border-radius:10px;padding:11px;border:1px solid var(--line);background:#152b20;color:#dfffee;font-weight:700}.modal-actions .primary{background:var(--green);border-color:var(--green);color:#052016}
+.bottom-nav button{transition:.2s;position:relative}.bottom-nav button.active:before{content:"";position:absolute;top:-9px;width:24px;height:2px;background:var(--green);border-radius:4px}
+.bottom-nav button:focus-visible,.nav button:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">F</div><div class="brand-name">FINStock <span>AI</span></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+    <button class="active" data-page="overview"><span class="ico">◫</span> Overview</button>
+    <button data-page="markets"><span class="ico">⌁</span> Markets</button>
+    <button data-page="watchlist"><span class="ico">☆</span> Watchlist</button>
+    <button data-page="portfolio"><span class="ico">▥</span> My Portfolio</button>
+  </nav>
+  <div class="nav-label">INTELLIGENCE</div>
+  <nav class="nav">
+    <button data-page="analyst"><span class="ico">✳</span> AI Analyst</button>
+    <button data-page="academy"><span class="ico">▤</span> Academy</button>
+  </nav>
+  <div class="side-bottom">
+    <div class="pro-card"><b>✦ Your edge starts here</b><p>Build your market knowledge with daily insights and clear analysis.</p><button onclick="navigate('academy')">Explore Academy ↗</button></div>
+    <nav class="nav"><button onclick="openSettings()"><span class="ico">⚙</span> Settings</button><button onclick="openHelp()"><span class="ico">?</span> Help & support</button></nav>
+  </div>
+</aside>
+<main class="main">
+  <div class="topbar"><div class="crumb">Workspace <span style="color:#4f675b"> / </span><strong id="crumb">Overview</strong></div><div class="top-actions"><button class="icon-btn" aria-label="Notifications" onclick="showNotifications()">♧<i class="dot"></i></button><button class="icon-btn" aria-label="Change language" id="languageButton" onclick="toggleLanguage()">文</button><div class="avatar">FS</div></div></div>
+  <section class="page active" id="overview">
+    <div class="heading"><div><div class="eyebrow">MONDAY MARKET INTELLIGENCE</div><h1>Good morning, Investor<span style="color:var(--green)">.</span></h1><p>Your market overview, all in one place.</p></div><div class="date-pill">◷ &nbsp; 07 December 2026</div></div>
+    <div class="market-strip">
+      <div class="stat"><div class="stat-top">DSE Market Index <span class="stat-icon">⌁</span></div><div class="stat-value">—</div><div class="stat-foot">Sample interface · data not connected</div></div>
+      <div class="stat"><div class="stat-top">Watchlist <span class="stat-icon">☆</span></div><div class="stat-value">04 <span style="font-size:11px;color:var(--muted);font-weight:500">stocks</span></div><div class="stat-foot">Your tracked companies</div></div>
+      <div class="stat"><div class="stat-top">Portfolio value <span class="stat-icon">▥</span></div><div class="stat-value">TZS —</div><div class="stat-foot">Add holdings to get started</div></div>
+      <div class="stat"><div class="stat-top">Market status <span class="stat-icon">◷</span></div><div class="stat-value" style="font-size:19px">Not connected</div><div class="stat-foot">Live market feed not enabled</div></div>
+    </div>
+    <div class="grid-main">
+      <div class="card">
+        <div class="card-head"><div><div class="card-title">Market performance</div><div class="sub">Illustrative chart · not live DSE data</div></div><select class="select" id="chartStock" onchange="changeChart()"><option>CRDB</option><option>NMB</option><option>DSE Index</option></select></div>
+        <div class="chart-summary"><strong id="chartPrice">1,245.00</strong><span class="positive" id="chartChange">↗ 2.84%</span></div>
+        <div class="sub">Illustrative TZS price series</div>
+        <div class="chart-wrap"><svg viewBox="0 0 700 190" preserveAspectRatio="none" aria-label="Illustrative stock chart"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#37e59a" stop-opacity=".22"/><stop offset="100%" stop-color="#37e59a" stop-opacity="0"/></linearGradient></defs><path class="chart-grid" d="M0 25H700 M0 70H700 M0 115H700 M0 160H700"/><path class="chart-area" id="areaPath" d="M0 145 L55 130 105 137 160 100 215 111 270 82 325 92 380 56 435 73 490 48 545 60 600 25 650 40 700 15 L700 190 L0 190Z"/><path class="chart-line" id="linePath" d="M0 145 L55 130 105 137 160 100 215 111 270 82 325 92 380 56 435 73 490 48 545 60 600 25 650 40 700 15"/></svg></div>
+        <div class="axis"><span>09:00</span><span>10:00</span><span>11:00</span><span>12:00</span><span>13:00</span><span>14:00</span></div>
+        <div class="card-head" style="margin:15px 0 0"><span class="sub">Time range</span><div class="range"><button class="active" onclick="range(this)">1D</button><button onclick="range(this)">1W</button><button onclick="range(this)">1M</button><button onclick="range(this)">1Y</button><button onclick="range(this)">ALL</button></div></div>
+      </div>
+      <div style="display:grid;gap:15px;align-content:start">
+        <div class="ai-card"><div class="ai-orb"></div><div class="ai-label">✳ FINSTOCK INTELLIGENCE</div><h3>Your market co-pilot is ready.</h3><p>Explore company fundamentals, understand market movements and learn what the numbers mean.</p><button onclick="navigate('analyst')">Ask FINStock AI &nbsp; ↗</button></div>
+        <div class="card"><div class="card-head"><div><div class="card-title">Your watchlist</div><div class="sub">Companies you're following</div></div><button class="select" onclick="navigate('watchlist')">View all ↗</button></div>
+          <div class="mini-list">
+            <div class="stock-row"><div class="company"><div class="ticker-logo">CR</div><div><b>CRDB Bank</b><small>CRDB · Banking</small></div></div><div class="price">—<div class="change">Awaiting data</div></div><svg class="spark" viewBox="0 0 60 25"><path d="M1 20L10 15 18 17 27 9 36 12 45 6 59 3" fill="none" stroke="#37e59a" stroke-width="2"/></svg></div>
+            <div class="stock-row"><div class="company"><div class="ticker-logo" style="color:#78b9ff;background:#192e42">NM</div><div><b>NMB Bank</b><small>NMB · Banking</small></div></div><div class="price">—<div class="change">Awaiting data</div></div><svg class="spark" viewBox="0 0 60 25"><path d="M1 4L10 8 18 6 27 14 36 11 45 18 59 21" fill="none" stroke="#ff777d" stroke-width="2"/></svg></div>
+            <div class="stock-row"><div class="company"><div class="ticker-logo" style="color:#e8c77a;background:#39301c">V</div><div><b>Vodacom Tanzania</b><small>VODA · Telecom</small></div></div><div class="price">—<div class="change">Awaiting data</div></div><svg class="spark" viewBox="0 0 60 25"><path d="M1 18L10 14 18 16 27 11 36 13 45 7 59 8" fill="none" stroke="#e8c77a" stroke-width="2"/></svg></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="lower-grid">
+      <div class="card"><div class="card-head"><div><div class="card-title">Market pulse</div><div class="sub">What deserves your attention</div></div><span class="pill">Daily brief</span></div>
+        <div class="activity">
+          <div class="activity-row"><div class="activity-icon">◈</div><div><b>Company announcements</b><small>Review official disclosures before drawing conclusions.</small></div><time>INSIGHT</time></div>
+          <div class="activity-row"><div class="activity-icon">⌁</div><div><b>Price movement</b><small>Compare current prices with verified historical data.</small></div><time>MARKET</time></div>
+          <div class="activity-row"><div class="activity-icon">✳</div><div><b>Build your investing edge</b><small>Understand risk, valuation and diversification.</small></div><time>LEARN</time></div>
+        </div>
+      </div>
+      <div class="card"><div class="card-head"><div><div class="card-title">Learn in 3 minutes</div><div class="sub">Your daily investor lesson</div></div><span style="color:var(--gold);font-size:11px">✦ Academy</span></div>
+        <div class="lesson"><div class="lesson-tag">INVESTING BASICS · BEGINNER</div><h4>What is a dividend?</h4><p>Understand how a company may distribute part of its profits to shareholders.</p><button onclick="navigate('academy')">Start lesson →</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="markets"><div class="heading"><div><div class="eyebrow">EXPLORE THE EXCHANGE</div><h1>Markets<span style="color:var(--green)">.</span></h1><p>Discover listed companies and explore their market data.</p></div></div><div class="card simple-panel"><div class="card-head"><div class="card-title">Listed companies</div><span class="pill">Demo directory</span></div><input class="search" placeholder="Search company or ticker..." oninput="filterStocks(this.value)"><div class="table-wrap"><table class="table" id="stockTable"><thead><tr><th>COMPANY</th><th>TICKER</th><th>SECTOR</th><th>PRICE</th><th>STATUS</th></tr></thead><tbody><tr><td>CRDB Bank Plc</td><td>CRDB</td><td>Banking</td><td>—</td><td><span class="pill">Data pending</span></td></tr><tr><td>National Microfinance Bank</td><td>NMB</td><td>Banking</td><td>—</td><td><span class="pill">Data pending</span></td></tr><tr><td>Vodacom Tanzania Plc</td><td>VODA</td><td>Telecom</td><td>—</td><td><span class="pill">Data pending</span></td></tr><tr><td>Tanzania Breweries Plc</td><td>TBL</td><td>Consumer goods</td><td>—</td><td><span class="pill">Data pending</span></td></tr></tbody></table></div></div></section>
+
+  <section class="page" id="watchlist"><div class="heading"><div><div class="eyebrow">YOUR MARKET RADAR</div><h1>Watchlist<span style="color:var(--green)">.</span></h1><p>Keep the companies that matter to you in one place.</p></div><button class="select" onclick="openAddStock()">＋ Add stock</button></div><div class="card simple-panel"><div class="card-title">Tracked companies</div><p>Your watchlist is ready for your selected DSE companies. Verified prices will appear once a permitted market data source is connected.</p><div class="mini-list"><div class="stock-row"><div class="company"><div class="ticker-logo">CR</div><div><b>CRDB Bank Plc</b><small>CRDB · Banking</small></div></div><div class="price">—<div class="change">Price unavailable</div></div></div><div class="stock-row"><div class="company"><div class="ticker-logo">NM</div><div><b>NMB Bank Plc</b><small>NMB · Banking</small></div></div><div class="price">—<div class="change">Price unavailable</div></div></div></div></div></section>
+
+  <section class="page" id="portfolio"><div class="heading"><div><div class="eyebrow">YOUR INVESTMENT JOURNEY</div><h1>My Portfolio<span style="color:var(--green)">.</span></h1><p>Track holdings, understand exposure and review your progress.</p></div><button class="select" onclick="openAddHolding()">＋ Add holding</button></div><div class="market-strip"><div class="stat"><div class="stat-top">Portfolio value</div><div class="stat-value" id="pValue">TZS 0</div><div class="stat-foot">Based on entered holdings</div></div><div class="stat"><div class="stat-top">Invested amount</div><div class="stat-value" id="pCost">TZS 0</div><div class="stat-foot">Your recorded cost</div></div><div class="stat"><div class="stat-top">Holdings</div><div class="stat-value" id="pCount">0</div><div class="stat-foot">Recorded positions</div></div><div class="stat"><div class="stat-top">Performance</div><div class="stat-value">—</div><div class="stat-foot">Awaiting verified prices</div></div></div><div class="card simple-panel"><div class="card-title">Your holdings</div><p>Portfolio entries are local demo data in this prototype. Database saving will be added later.</p><div id="holdings"><div class="sub">No holdings yet. Add your first position to explore the portfolio experience.</div></div></div></section>
+
+  <section class="page" id="analyst"><div class="heading"><div><div class="eyebrow">YOUR FINANCIAL THINKING PARTNER</div><h1>AI Analyst<span style="color:var(--green)">.</span></h1><p>Ask questions. Understand the numbers. Think independently.</p></div><span class="pill">Prototype assistant</span></div><div class="card simple-panel"><div class="ai-label">✳ FINSTOCK AI ASSISTANT</div><h2>What would you like to understand?</h2><p>Ask about stocks, financial ratios, portfolio concepts or investment fundamentals. This demo uses a local sample response, not a connected AI model.</p><div class="bubble">Hello! I'm your FINStock AI learning assistant. I can help explain financial concepts and show you how to analyse a company. What would you like to explore?</div><div class="chatbox"><input id="question" placeholder="Ask in English or Kiswahili..."><button onclick="askAI()">Send ↗</button></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:13px"><button class="select" onclick="quickAsk('What is P/E ratio?')">Explain P/E ratio</button><button class="select" onclick="quickAsk('Dividend ni nini?')">Dividend ni nini?</button><button class="select" onclick="quickAsk('How do I manage investment risk?')">Manage risk</button></div></div></section>
+
+  <section class="page" id="academy"><div class="heading"><div><div class="eyebrow">KNOWLEDGE IS YOUR ADVANTAGE</div><h1>Investor Academy<span style="color:var(--green)">.</span></h1><p>Build your financial knowledge one lesson at a time.</p></div><span class="pill">English · Kiswahili</span></div><div class="grid-main"><div class="card"><div class="card-title">Learning paths</div><div class="stock-row"><div class="company"><div class="ticker-logo">01</div><div><b>Stock Market Fundamentals</b><small>Beginner · 8 lessons</small></div></div><span class="pill">Start</span></div><div class="stock-row"><div class="company"><div class="ticker-logo">02</div><div><b>Understanding Financial Statements</b><small>Intermediate · 6 lessons</small></div></div><span class="pill">Start</span></div><div class="stock-row"><div class="company"><div class="ticker-logo">03</div><div><b>Portfolio & Risk Management</b><small>All levels · 7 lessons</small></div></div><span class="pill">Start</span></div><div class="stock-row"><div class="company"><div class="ticker-logo">04</div><div><b>Valuation & Company Analysis</b><small>Advanced · 9 lessons</small></div></div><span class="pill">Start</span></div></div><div class="ai-card"><div class="ai-label">✦ DAILY CHALLENGE</div><h3>Small lessons. Stronger decisions.</h3><p>Learn a new concept, answer a quick question and build your investing confidence.</p><button onclick="openLesson()">Take today's quiz ↗</button></div></div></section>
+</main>
+</div>
+<nav class="bottom-nav"><button class="active" data-page="overview"><span>◫</span>Home</button><button data-page="markets"><span>⌁</span>Markets</button><button data-page="analyst"><span>✳</span>AI</button><button data-page="portfolio"><span>▥</span>Portfolio</button><button data-page="academy"><span>▤</span>Learn</button></nav>
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h3 id="modalTitle">FINStock AI</h3><p id="modalDescription"></p><div id="modalBody"></div><div class="modal-actions"><button onclick="closeModal()">Cancel</button><button class="primary" id="modalConfirm">Continue</button></div></div></div>
+<script>
+const labels={overview:'Overview',markets:'Markets',watchlist:'Watchlist',portfolio:'My Portfolio',analyst:'AI Analyst',academy:'Investor Academy'};
+function navigate(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('crumb').textContent=labels[id]||id;window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
+let toastTimer;function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600)}
+function range(btn){
+ document.querySelectorAll('.range button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ const paths={
+ '1D':'M0 145 L55 130 105 137 160 100 215 111 270 82 325 92 380 56 435 73 490 48 545 60 600 25 650 40 700 15',
+ '1W':'M0 125 L55 145 105 112 160 120 215 88 270 105 325 72 380 86 435 55 490 67 545 39 600 52 650 25 700 34',
+ '1M':'M0 155 L55 140 105 148 160 115 215 125 270 93 325 105 380 80 435 91 490 56 545 69 600 45 650 50 700 20',
+ '1Y':'M0 160 L55 150 105 125 160 140 215 105 270 112 325 85 380 100 435 70 490 80 545 48 600 58 650 35 700 18',
+ 'ALL':'M0 165 L55 150 105 155 160 135 215 145 270 110 325 120 380 92 435 105 490 72 545 82 600 53 650 62 700 18'
+ };
+ const d=paths[btn.textContent]||paths['1D'];
+ document.getElementById('linePath').setAttribute('d',d);
+ document.getElementById('areaPath').setAttribute('d',d+' L700 190 L0 190Z');
+ toast('Showing illustrative '+btn.textContent+' trend');
+}
+function changeChart(){const v=document.getElementById('chartStock').value;document.getElementById('chartPrice').textContent=v==='CRDB'?'1,245.00':v==='NMB'?'5,180.00':'—';document.getElementById('chartChange').textContent=v==='DSE Index'?'Sample series':'↗ '+(v==='CRDB'?'2.84%':'1.62%');toast('Showing illustrative '+v+' series')}
+function filterStocks(q){document.querySelectorAll('#stockTable tbody tr').forEach(r=>r.style.display=r.innerText.toLowerCase().includes(q.toLowerCase())?'':'none')}
+function quickAsk(q){document.getElementById('question').value=q;askAI()}
+function askAI(){const input=document.getElementById('question'),q=input.value.trim();if(!q)return;const box=document.querySelector('#analyst .simple-panel');const user=document.createElement('div');user.className='bubble user';user.textContent=q;box.insertBefore(user,box.querySelector('.chatbox'));const reply=document.createElement('div');reply.className='bubble';let answer='This prototype is not connected to a live AI model yet. I can still guide you: define the question, check reliable company information, compare relevant financial indicators, consider risk and avoid making a decision from one signal alone.';if(/dividend/i.test(q))answer='Dividend ni sehemu ya faida ambayo kampuni inaweza kuamua kugawa kwa wanahisa. Angalia historia ya malipo, uwezo wa kampuni kuzalisha cash flow na kama mgao huo unaweza kudumishwa. Si kila kampuni hulipa dividend.';else if(/p.?\/?e|price.?to.?earnings/i.test(q))answer='P/E ratio = share price ÷ earnings per share (EPS). Husaidia kulinganisha bei ya hisa na faida kwa kila hisa, lakini P/E kubwa si lazima iwe mbaya au ndogo iwe nzuri. Linganisha kampuni za sekta zinazofanana na chunguza ukuaji, madeni na ubora wa faida.';else if(/risk|hatari/i.test(q))answer='Risk management huanza kwa kuelewa uwezo wako wa kuvumilia hasara, kutokuweka fedha zote kwenye kampuni moja, kutofautisha uwekezaji na akiba ya dharura, na kuchunguza taarifa za kampuni. Diversification hupunguza baadhi ya hatari lakini haiondoi hatari zote.';reply.textContent=answer;box.insertBefore(reply,box.querySelector('.chatbox'));input.value=''}
+let holdings=JSON.parse(localStorage.getItem('finstock_demo_holdings')||'[]');
+function addHolding(){openAddHolding()}
+function renderHoldings(){const el=document.getElementById('holdings');el.innerHTML='';holdings.forEach(h=>{const row=document.createElement('div');row.className='stock-row';const company=document.createElement('div');company.className='company';company.innerHTML='<div class="ticker-logo">◈</div>';const info=document.createElement('div');const b=document.createElement('b');b.textContent=h.ticker;const sm=document.createElement('small');sm.textContent=h.qty+' shares · Cost price TZS '+h.price.toLocaleString();info.append(b,sm);company.append(info);const price=document.createElement('div');price.className='price';price.textContent='TZS '+(h.qty*h.price).toLocaleString();const sub=document.createElement('div');sub.className='change';sub.textContent='Recorded cost · not market value';price.append(sub);row.append(company,price);el.append(row)});document.getElementById('pCost').textContent='TZS '+holdings.reduce((s,h)=>s+h.qty*h.price,0).toLocaleString();document.getElementById('pValue').textContent='TZS —';document.getElementById('pCount').textContent=holdings.length}
+
+function openModal(title,description,body,confirmText,action){
+ const back=document.getElementById('modalBackdrop');
+ document.getElementById('modalTitle').textContent=title;
+ document.getElementById('modalDescription').textContent=description;
+ document.getElementById('modalBody').innerHTML=body;
+ const btn=document.getElementById('modalConfirm');btn.textContent=confirmText;btn.onclick=action;
+ back.classList.add('open');
+}
+function closeModal(){document.getElementById('modalBackdrop').classList.remove('open')}
+function openAddHolding(){
+ openModal('Add portfolio holding','Record a sample holding. This stays in this browser only until a secure account system is connected.',
+ '<label for="holdTicker">Stock ticker</label><input id="holdTicker" placeholder="e.g. CRDB" maxlength="12"><label for="holdQty">Number of shares</label><input id="holdQty" type="number" min="1" placeholder="e.g. 10"><label for="holdPrice">Purchase price per share (TZS)</label><input id="holdPrice" type="number" min="1" placeholder="e.g. 500">',
+ 'Save holding',()=>{
+  const ticker=document.getElementById('holdTicker').value.trim().toUpperCase(),qty=Number(document.getElementById('holdQty').value),price=Number(document.getElementById('holdPrice').value);
+  if(!ticker||!Number.isFinite(qty)||!Number.isFinite(price)||qty<=0||price<=0){toast('Please complete all fields with valid positive values');return}
+  holdings.push({ticker,qty,price});localStorage.setItem('finstock_demo_holdings',JSON.stringify(holdings));renderHoldings();closeModal();toast('Holding added to this demo portfolio');
+ });
+}
+function openAddStock(){
+ openModal('Add to watchlist','Choose a company ticker to add to your demo watchlist.',
+ '<label for="watchTicker">Company ticker</label><select id="watchTicker"><option value="CRDB">CRDB — CRDB Bank Plc</option><option value="NMB">NMB — NMB Bank Plc</option><option value="VODA">VODA — Vodacom Tanzania Plc</option><option value="TBL">TBL — Tanzania Breweries Plc</option></select>',
+ 'Add company',()=>{
+  const ticker=document.getElementById('watchTicker').value;
+  const existing=JSON.parse(localStorage.getItem('finstock_demo_watchlist')||'["CRDB","NMB","VODA"]');
+  if(existing.includes(ticker)){toast(ticker+' is already in your watchlist');closeModal();return}
+  existing.push(ticker);localStorage.setItem('finstock_demo_watchlist',JSON.stringify(existing));closeModal();toast(ticker+' added to your demo watchlist');
+  renderWatchlist();
+ });
+}
+function renderWatchlist(){
+ const el=document.querySelector('#watchlist .mini-list');if(!el)return;
+ const list=JSON.parse(localStorage.getItem('finstock_demo_watchlist')||'["CRDB","NMB"]');
+ const names={CRDB:['CRDB Bank Plc','Banking'],NMB:['NMB Bank Plc','Banking'],VODA:['Vodacom Tanzania Plc','Telecom'],TBL:['Tanzania Breweries Plc','Consumer goods']};
+ el.innerHTML='';
+ list.forEach(t=>{const n=names[t]||[t,'Listed company'];const row=document.createElement('div');row.className='stock-row';row.innerHTML='<div class="company"><div class="ticker-logo">'+t.slice(0,2)+'</div><div><b>'+n[0]+'</b><small>'+t+' · '+n[1]+'</small></div></div><div class="price">—<div class="change">Awaiting verified data</div></div>';el.appendChild(row)});
+}
+function showNotifications(){openModal('Notifications','You are viewing the FINStock AI prototype.','<div class="bubble">No new notifications. Market alerts will appear here when a verified data feed and alert service are connected.</div>','Got it',closeModal)}
+let swahili=false;
+function toggleLanguage(){swahili=!swahili;document.getElementById('languageButton').textContent=swahili?'EN':'文';toast(swahili?'Kiswahili mode preview selected':'English mode preview selected')}
+function openSettings(){openModal('Settings','Prototype preferences. Account security and cloud sync will be configured in a later build.','<label>Display language</label><select id="settingLanguage"><option>English</option><option>Kiswahili</option></select><label>Market region</label><input value="Tanzania · DSE" disabled>','Save preferences',()=>{toast('Preference selected for this preview');closeModal()})}
+function openHelp(){openModal('Help & support','FINStock AI is an early prototype. Some sections use sample content and are not connected to live market data.','<div class="bubble">For feedback, contact the FINStock AI project team. Before investing, verify information using official sources and consider investment risks.</div>','Close',closeModal)}
+function openLesson(){openModal('What is a dividend?','A short investor learning card.','<div class="bubble"><b>English:</b> A dividend is a distribution a company may make to shareholders from its profits or reserves. Companies do not have to pay dividends.</div><div class="bubble"><b>Kiswahili:</b> Gawio ni sehemu ya faida ambayo kampuni inaweza kugawa kwa wanahisa. Si lazima kila kampuni itoe gawio.</div><label for="lessonAnswer">Quick check: Does every company pay dividends?</label><select id="lessonAnswer"><option value="">Choose an answer</option><option value="yes">Yes</option><option value="no">No</option></select>','Check answer',()=>{const a=document.getElementById('lessonAnswer').value;if(!a){toast('Choose an answer first');return}closeModal();toast(a==='no'?'Correct! Not every company pays dividends.':'Not quite — dividend payments are not guaranteed.')})}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+window.addEventListener('DOMContentLoaded',()=>{renderHoldings();renderWatchlist()});
+
+</script>
+</body></html>
